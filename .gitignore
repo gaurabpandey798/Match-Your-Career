@@ -1,0 +1,37 @@
+# Dependency directories
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+backend/.venv/
+.venv/
+venv/
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+
+# Python cache & build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+frontend/next-env.d.ts
+frontend/*.tsbuildinfo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# User data/uploads/stores
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/data/uploads/*
+!backend/data/uploads/.gitkeep
+backend/data/vectorstore/*
+!backend/data/vectorstore/.gitkeep

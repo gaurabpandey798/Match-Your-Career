@@ -1,16 +1,12 @@
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000";
 
 export interface AnalyzeResponse {
   match_score: number;
   ats_score: number;
   missing_skills: string[];
   suggestions: string[];
-  bullet_rewrites: Array<{
-    original: string;
-    rewritten: string;
-    reason: string;
-  }>;
 }
+
 
 export interface ChatResponse {
   answer: string;

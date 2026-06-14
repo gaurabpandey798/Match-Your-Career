@@ -137,11 +137,9 @@ Answer in a professional, encouraging, and clear markdown format:"""
         return response["result"]
 
     def analyze_job_match(self, job_description: str, groq_api_key: str = "") -> Dict[str, Any]:
-        """Compares the indexed resume against the job description to calculate metrics & suggestions."""
+        # load raw resume or fallback to search if not found
         resume_text = self.load_raw_resume()
-        
         if not resume_text:
-            # Fallback to similarity search chunks if raw text file isn't available
             db = self.load_vector_store()
             if not db:
                 raise ValueError("No resume has been uploaded yet. Please upload a resume first.")
@@ -152,6 +150,7 @@ Answer in a professional, encouraging, and clear markdown format:"""
         if not api_key:
             raise ValueError("Groq API Key is missing. Please configure it in your environment.")
 
+        # init LLM in JSON mode
         llm = ChatGroq(
             model_name="llama-3.1-8b-instant",
             temperature=0.1,
@@ -159,24 +158,20 @@ Answer in a professional, encouraging, and clear markdown format:"""
             model_kwargs={"response_format": {"type": "json_object"}}
         )
 
-        prompt = f"""You are an expert ATS (Applicant Tracking System) optimizer and Senior Career Coach.
+        prompt = f"""You are an expert ATS optimizer and career coach.
 Analyze the candidate's Resume against the Job Description.
 
-Resume Content:
+Resume:
 {resume_text}
 
 Job Description:
 {job_description}
 
-You must return a JSON object with the following fields:
-- "match_score": Integer between 0 and 100, representing overall fit based on experience, education, and credentials.
-- "ats_score": Integer between 0 and 100, representing how well the resume is optimized for parsing algorithms, formatting, keyword density, and key elements.
-- "missing_skills": A list of strings representing critical skills, technologies, or keywords present in the Job Description but missing or weak in the Resume.
-- "suggestions": A list of actionable suggestions (maximum 4) to improve the resume or prepare for the role.
-- "bullet_rewrites": A list of objects, each containing:
-  - "original": A specific bullet point or sentence from the candidate's resume that could be stronger.
-  - "rewritten": A rewritten version of that bullet point incorporating impact, action verbs, and matching keywords.
-  - "reason": A brief explanation of why the rewrite is better.
+You must return a JSON object with:
+- "match_score": integer (0 to 100) for overall fit
+- "ats_score": integer (0 to 100) for ATS optimization
+- "missing_skills": list of strings for skills/keywords in job desc but missing in resume
+- "suggestions": list of strings (max 4) for actionable feedback
 
 Provide only the raw JSON.
 """
@@ -184,17 +179,17 @@ Provide only the raw JSON.
         response = llm.invoke(prompt)
         try:
             result = json.loads(response.content)
-            # Ensure correct keys are present
-            keys = ["match_score", "ats_score", "missing_skills", "suggestions", "bullet_rewrites"]
+            # check if expected keys exist
+            keys = ["match_score", "ats_score", "missing_skills", "suggestions"]
             for k in keys:
                 if k not in result:
-                    result[k] = [] if k in ["missing_skills", "suggestions", "bullet_rewrites"] else 0
+                    result[k] = [] if k in ["missing_skills", "suggestions"] else 0
             return result
         except Exception as e:
             return {
                 "match_score": 50,
                 "ats_score": 50,
                 "missing_skills": ["Parsing Error"],
-                "suggestions": [f"Could not parse analysis JSON: {str(e)}"],
-                "bullet_rewrites": []
+                "suggestions": [f"Could not parse analysis: {str(e)}"]
             }
+

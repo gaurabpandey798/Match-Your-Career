@@ -9,57 +9,31 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-slate-200 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
-            <Compass className="w-5 h-5 text-primary group-hover:rotate-45 transition-transform duration-300" />
+        <Link href="/" className="flex items-center gap-2 group">
+          <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center">
+            <Compass className="w-4.5 h-4.5 text-blue-600" />
           </div>
           <div>
-            <span className="font-extrabold text-foreground tracking-tight text-lg flex items-center gap-1.5">
-              MYC <span className="text-primary font-medium text-xs hidden sm:inline-block border-l border-border/40 pl-2">Match your Career</span>
+            <span className="font-bold text-slate-800 tracking-tight text-base flex items-center gap-1.5">
+              MYC <span className="text-slate-400 font-normal text-xs hidden sm:inline-block border-l border-slate-200 pl-2">Match your Career</span>
             </span>
           </div>
         </Link>
-
-        {/* Links */}
-        <nav className="flex items-center gap-1.5">
-          <Link
-            href="/analyze"
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-              pathname === "/analyze"
-                ? "bg-slate-900 border border-border/40 text-foreground"
-                : "text-muted-foreground hover:text-foreground hover:bg-slate-900/40"
-            }`}
-          >
-            <LayoutDashboard className="w-4 h-4" />
-            Analyze Resume
-          </Link>
-          <Link
-            href="/chat"
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-              pathname === "/chat"
-                ? "bg-slate-900 border border-border/40 text-foreground"
-                : "text-muted-foreground hover:text-foreground hover:bg-slate-900/40"
-            }`}
-          >
-            <MessageSquare className="w-4 h-4" />
-            Coach Chat
-          </Link>
-        </nav>
 
         {/* Auth Grouping */}
         <div className="flex items-center gap-4">
           <Link
             href="#"
-            className="text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
+            className="text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors"
           >
             Log in
           </Link>
           <Link
             href="#"
-            className="px-4.5 py-2 rounded-xl text-xs font-extrabold bg-[#3B82F6] hover:bg-blue-600 text-white transition-all shadow-md shadow-blue-500/10 active:scale-[0.98]"
+            className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-all shadow-sm"
           >
             Get Started
           </Link>
